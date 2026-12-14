@@ -80,6 +80,13 @@ To update a pin (e.g. a newer ComfyUI): change the SHA in `setup.sh`, run it, te
 the lock with `VIRTUAL_ENV=.venv uv pip freeze | grep -v '^cumesh'` into `requirements.lock.txt`
 (keep its header) and commit.
 
+## Models stored elsewhere on this machine
+
+`models.local.txt` (not in git) lists model files that live in other folders (other apps, Dropbox,
+the DATA drive). `scripts/link_external_models.sh` (also run by `setup.sh`) symlinks each into
+`ComfyUI/models/<folder>/external/`, so they show up in ComfyUI's loaders under `external/`
+without being moved or copied. Add a line (`<folder><TAB><path>`) and re-run it to add more.
+
 ## Layout
 
 ```
@@ -106,6 +113,7 @@ character-baker/
 │   ├── make_linux_workflows.py   rebuilds the 08 copies from upstream
 │   ├── make_direct3d_workflow.py builds the 08 + Direct3D and the standalone Direct3D workflows
 │   ├── run_part.py               command-line runner behind run_original.sh / run_direct3d.sh
+│   ├── link_external_models.sh   links the files in models.local.txt into ComfyUI/models
 │   └── render_glb.py             Blender contact-sheet renderer
 ├── LICENSES/                 licenses of the third-party files included here
 ├── _wheels/                  prebuilt Linux CuMesh wheel (torch 2.9.1, cp312) from visualbruno/ComfyUI-Trellis2

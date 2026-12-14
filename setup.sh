@@ -125,6 +125,11 @@ if [[ -n $MODELS ]]; then
   run scripts/download_models.sh "$MODELS"
 fi
 
+if [[ -f models.local.txt ]]; then
+  say "Models stored elsewhere on this machine (models.local.txt)"
+  run scripts/link_external_models.sh
+fi
+
 say "Checks"
 if [[ -x $BLENDER ]]; then echo "[ok]   Blender: $BLENDER"
 else echo "[warn] Blender not found at $BLENDER: install it there or rebuild the 08 workflows with"

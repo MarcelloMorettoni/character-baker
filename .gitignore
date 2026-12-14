@@ -11,3 +11,4 @@ __pycache__/
 *.pyc
 /_refs/watertight_installer.bat
 /renders/
+/models.local.txt
