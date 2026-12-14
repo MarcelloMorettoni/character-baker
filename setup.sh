@@ -3,7 +3,7 @@
 # skipped, and nothing that already exists is deleted.
 #
 #   ./setup.sh                    ComfyUI + custom nodes + Python env + workflows/examples
-#   ./setup.sh --models all       ... and download the models (~52 GB; or qwen|trellis|ultratex|direct3d)
+#   ./setup.sh --models all       ... and download the models (~52 GB; or qwen|trellis|ultratex|direct3d|zimage)
 #   ./setup.sh --dry-run          print what would run, change nothing
 #
 # Needs: git, curl, uv (https://docs.astral.sh/uv/), an NVIDIA driver for CUDA 12.8, and Blender
@@ -43,7 +43,7 @@ DRY=0 MODELS=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY=1 ;;
-    --models) MODELS="${2:?--models needs qwen|trellis|ultratex|direct3d|all}"; shift ;;
+    --models) MODELS="${2:?--models needs qwen|trellis|ultratex|direct3d|zimage|all}"; shift ;;
     -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac

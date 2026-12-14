@@ -10,13 +10,18 @@ Local ComfyUI setup for building game characters from images:
 This folder is a local git repo. It tracks the scripts, workflows and the exact versions of everything; ComfyUI itself, the custom nodes, the Python env and the models
 are rebuilt by `setup.sh` and are not in git.
 
-## Start
+## Start and stop
 
-```bash
-./run_comfyui.sh
-```
+| Script | What it does |
+|---|---|
+| `./run_comfyui.sh` | Start ComfyUI in this terminal (Ctrl+C stops it). Open http://127.0.0.1:8188 → left sidebar → **Workflows** |
+| `./run_original.sh part.png` | Part → textured low-poly with the original pipeline. Starts ComfyUI in the background if it isn't running |
+| `./run_direct3d.sh part.png` | The same with the Direct3D-V3 refine |
+| `./cancel_jobs.sh` | Empty the queue and interrupt the running job; ComfyUI keeps running |
+| `./stop_comfyui.sh` | Stop the ComfyUI server (refuses while a job runs; `--force` cancels the jobs first) |
 
-Open http://127.0.0.1:8188, then the left sidebar → **Workflows**.
+Ctrl+C in `run_original.sh` / `run_direct3d.sh` cancels that script's own job (it is interrupted in
+ComfyUI too, not just abandoned). ComfyUI stays up for the next job.
 
 | Workflow | What it does | Example input (in `ComfyUI/input`) | Time on the 4090 |
 |---|---|---|---|
@@ -31,7 +36,7 @@ Outputs: `ComfyUI/output/` (`split_parts/`, `3d/`, `ultratex/`).
 
 ### From the command line (no UI)
 
-With ComfyUI running, two scripts run the part → low-poly pipeline on any part image:
+Two scripts run the part → low-poly pipeline on any part image (they start ComfyUI if needed):
 
 ```bash
 ./run_original.sh  ComfyUI/input/head.png          # 08_Linux_RemeshSolid
@@ -69,7 +74,7 @@ cd character-baker
   packages of the tested env (torch 2.9.1 + cu128), plus the CuMesh wheel from `_wheels/`;
 - links `ComfyUI/user/default/workflows` → `workflows/` and copies the creator's example character
   and parts into `ComfyUI/input`;
-- with `--models`, downloads the weights (`all`, or `qwen` | `trellis` | `ultratex` | `direct3d`;
+- with `--models`, downloads the weights (`all`, or `qwen` | `trellis` | `ultratex` | `direct3d`; `zimage` adds Z-Image Turbo for ComfyUI's template;
   ~52 GB in total).
 
 Use `./setup.sh --dry-run` to see the steps without running them. Blender is expected at
@@ -94,8 +99,10 @@ character-baker/
 ├── setup.sh                  rebuild everything that is not in git (see above)
 ├── requirements.lock.txt     exact Python packages of the working env
 ├── run_comfyui.sh            start ComfyUI (127.0.0.1:8188)
-├── run_original.sh           part image → low-poly, original pipeline (ComfyUI must be running)
+├── run_original.sh           part image → low-poly, original pipeline (starts ComfyUI if needed)
 ├── run_direct3d.sh           part image → low-poly, with Direct3D-V3 refine
+├── cancel_jobs.sh            empty the ComfyUI queue + interrupt the running job
+├── stop_comfyui.sh           stop the ComfyUI server
 ├── workflows/                ComfyUI workflows, shown in its Workflows sidebar (linked from ComfyUI/user/default/workflows)
 │   ├── PixelArtistry/        creator's 07, 07b, 08 + the Linux 08 and 08 + Direct3D versions
 │   └── CharacterBaker/       standalone TRELLIS.2 → Direct3D-V3 test
@@ -109,7 +116,7 @@ character-baker/
 ├── prompts/                  Qwen part prompts from the creator
 ├── renders/                  PNG renders of results (local only)
 ├── scripts/
-│   ├── download_models.sh        resumable: qwen | trellis | ultratex | direct3d | all
+│   ├── download_models.sh        resumable: qwen | trellis | ultratex | direct3d | zimage | all
 │   ├── make_linux_workflows.py   rebuilds the 08 copies from upstream
 │   ├── make_direct3d_workflow.py builds the 08 + Direct3D and the standalone Direct3D workflows
 │   ├── run_part.py               command-line runner behind run_original.sh / run_direct3d.sh

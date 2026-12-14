@@ -6,7 +6,8 @@
 #   scripts/download_models.sh trellis   # workflow 08: TRELLIS.2 / Pixal3D / MoGe / BiRefNet
 #   scripts/download_models.sh ultratex  # workflow 08: UltraTex texturing (FLUX.2 Klein GGUF + LoRAs)
 #   scripts/download_models.sh direct3d  # Direct3D-V3 1.1 geometry refiner (~11 GB)
-#   scripts/download_models.sh all
+#   scripts/download_models.sh all       # everything above (the character pipeline)
+#   scripts/download_models.sh zimage    # Z-Image Turbo (ComfyUI's built-in template; text -> image, ~21 GB)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -74,12 +75,21 @@ direct3d() {
   done
 }
 
+zimage() {
+  # Z-Image Turbo: fast text -> image, e.g. concept art / character sheets to feed workflow 07
+  local B="$HF/Comfy-Org/z_image_turbo/resolve/main/split_files"
+  get diffusion_models z_image_turbo_bf16.safetensors "$B/diffusion_models/z_image_turbo_bf16.safetensors"
+  get text_encoders qwen_3_4b.safetensors "$B/text_encoders/qwen_3_4b.safetensors"
+  get vae ae.safetensors "$B/vae/ae.safetensors"
+}
+
 case "${1:-all}" in
   qwen) qwen ;;
   trellis) trellis ;;
   ultratex) ultratex ;;
   direct3d) direct3d ;;
+  zimage) zimage ;;
   all) qwen; trellis; ultratex; direct3d ;;
-  *) echo "usage: $0 [qwen|trellis|ultratex|direct3d|all]"; exit 1 ;;
+  *) echo "usage: $0 [qwen|trellis|ultratex|direct3d|zimage|all]"; exit 1 ;;
 esac
 echo "done."
