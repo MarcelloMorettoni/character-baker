@@ -1,0 +1,13 @@
+# Rebuilt by setup.sh, not tracked
+/ComfyUI/
+/.venv/
+/.venv-*/
+/logs/
+/_refs/PixelArtistry-Split-Character/
+/_refs/PixelArtistry-Animated-Characters/
+
+*.part
+__pycache__/
+*.pyc
+/_refs/watertight_installer.bat
+/renders/
